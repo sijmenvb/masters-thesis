@@ -1,4 +1,5 @@
-for the full thesis see Master_Thesis_Sijmen.pdf
+For the full thesis see Master_Thesis_Sijmen.pdf
+It is highly recommended to look at chapter 2 which is just a bunch of examples.
 
 # Type driven code suggestions
 In this project we provide a proof of concept for generating code suggestions for invalid programs.
@@ -15,14 +16,15 @@ stringRepeat :: Int -> String -> String
 fun = stringRepeat "hello " plus 3 5)
 ```
 we can generate the following suggestion:
+
 <pre><code>did you mean:
 fun = stringRepeat (plus 3 5) "hello "
 --diff:--
-fun = stringRepeat <span style="color:green;">(</span><span style="color:red;">str</span> plus 3 5) <span style="color:green;">str</span>
---Which has type: String
-</code></pre>
+fun = stringRepeat <ins>(</ins><del>"hello "</del> plus 3 5<ins>) "hello "</ins>
+-- Which has type: String</code></pre>
+(note: actual errors use colour not strike-trough/underline but GitHub doesn’t support that)
 
-this is meant as an addition to the normal error messages
+This is meant as an addition to the normal error messages
 
 this algorithm is able to recognise missing/misplaced brackets and flip arguments. As the title suggests these are generated based on the type system so we know that the final suggestion will type check.
 
