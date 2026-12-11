@@ -1,6 +1,8 @@
 # For the full thesis see: Master_Thesis_Sijmen.pdf
 Type-driven type-correct code suggestions for incorrect functional programs
-It is highly recommended to look at chapter 2 which is just a bunch of examples.
+
+
+It is highly recommended to look at **chapter 2** which is just a bunch of examples.
 
 # Type driven code suggestions
 In this project we provide a proof of concept for generating code suggestions for invalid programs.
